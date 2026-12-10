@@ -21,26 +21,29 @@ jobs:
         run: |
           $os = Get-CimInstance Win32_OperatingSystem
           "OS: $($os.Caption) / $($os.Version) build $($os.BuildNumber)" | Tee-Object -FilePath plog.txt
-          "user: $env:USERNAME" | Tee-Object -FilePath plog.txt -Append
+          "user: $env:USERNAME admin=$((New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))" | Tee-Object -FilePath plog.txt -Append
           $wv = Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue
-          "WebView2 runtime on the machine: '$($wv.pv)'" | Tee-Object -FilePath plog.txt -Append
+          "WebView2 runtime on the machine (machine-wide): '$($wv.pv)'" | Tee-Object -FilePath plog.txt -Append
+          $wv2 = Get-ItemProperty 'HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue
+          "WebView2 runtime (per-user key): '$($wv2.pv)'" | Tee-Object -FilePath plog.txt -Append
 
       - name: 2. Download and unzip the portable package
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path work,result | Out-Null
           gh release download portable-v2 --pattern '*.zip' --dir work --clobber
           $zip = Get-ChildItem work\*.zip | Select-Object -First 1
-          "zip: $($zip.Name) $($zip.Length) bytes" | Tee-Object -FilePath plog.txt -Append
+          "zip: $($zip.Name) $($zip.Length) bytes sha256=$((Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower())" | Tee-Object -FilePath plog.txt -Append
           $t = Get-Date
           Expand-Archive -Path $zip.FullName -DestinationPath work\portable -Force
           "unzip seconds: $([math]::Round(((Get-Date)-$t).TotalSeconds,1))" | Tee-Object -FilePath plog.txt -Append
           $exe = Get-ChildItem work\portable -Recurse -Filter 'MustanadHost.exe' | Select-Object -First 1
           "exe: $($exe.FullName) $($exe.Length) bytes" | Tee-Object -FilePath plog.txt -Append
           "files: $((Get-ChildItem work\portable -Recurse -File | Measure-Object).Count)" | Tee-Object -FilePath plog.txt -Append
+          $wvFolder = Get-ChildItem work\portable -Recurse -Directory -Filter 'WebView2Runtime' -ErrorAction SilentlyContinue | Select-Object -First 1
+          "bundled WebView2Runtime folder: $(if ($wvFolder) { $wvFolder.FullName } else { 'none' })" | Tee-Object -FilePath plog.txt -Append
+          "MOTW on exe right after unzip: $(if (Test-Path "$($exe.FullName):Zone.Identifier") { 'yes' } else { 'no' })" | Tee-Object -FilePath plog.txt -Append
           "EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: 3. First launch as a downloaded file (mark of the web on)
@@ -48,34 +51,55 @@ jobs:
         run: |
           $exe = $env:EXE
           Set-Content -Path "$exe`:Zone.Identifier" -Value "[ZoneTransfer]`nZoneId=3" -Encoding ascii
-          "mark of the web set on the exe" | Tee-Object -FilePath plog.txt -Append
-          $t0 = Get-Date
-          $p = Start-Process -FilePath $exe -PassThru
-          $win = $null
-          for ($i = 0; $i -lt 120; $i++) {
-            Start-Sleep -Milliseconds 500
-            $p.Refresh()
-            if ($p.MainWindowHandle -ne 0) { $win = $p; break }
-            if (Get-Process -Name 'smartscreen' -ErrorAction SilentlyContinue) { "SmartScreen process appeared after $([math]::Round(((Get-Date)-$t0).TotalSeconds,1)) s" | Tee-Object -FilePath plog.txt -Append; break }
-            if ($p.HasExited) { break }
+          "mark of the web set on the exe (simulates a browser download)" | Tee-Object -FilePath plog.txt -Append
+          function Shot($name) {
+            Add-Type -AssemblyName System.Windows.Forms
+            Add-Type -AssemblyName System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("$PWD\result\$name", [System.Drawing.Imaging.ImageFormat]::Png)
+            "screenshot saved: $name" | Tee-Object -FilePath plog.txt -Append
           }
-          if ($win) {
-            "MOTW_FIRST_WINDOW_SECONDS=$([math]::Round(((Get-Date)-$t0).TotalSeconds,1))" | Tee-Object -FilePath plog.txt -Append
-            "window title: '$($win.MainWindowTitle)'" | Tee-Object -FilePath plog.txt -Append
+          $t0 = Get-Date
+          # Launch through the shell exactly like a double-click, inside a job so a
+          # SmartScreen prompt (which waits for a human) cannot block this script.
+          $job = Start-Job -ArgumentList $exe -ScriptBlock { param($e) Start-Process -FilePath $e }
+          $ssSeen = $false; $ssSeconds = $null; $winSeconds = $null; $winTitle = ''
+          for ($i = 0; $i -lt 100; $i++) {
+            Start-Sleep -Seconds 1
+            $el = [math]::Round(((Get-Date)-$t0).TotalSeconds,1)
+            $ss = Get-Process -Name 'smartscreen' -ErrorAction SilentlyContinue
+            $ssWin = Get-Process | Where-Object { $_.MainWindowTitle -match 'protected|Windows Security|SmartScreen|verify' } | Select-Object -First 1
+            if ($ss -or $ssWin) {
+              $ssSeen = $true; $ssSeconds = $el
+              $ssTitle = if ($ssWin) { $ssWin.MainWindowTitle } else { '' }
+              "SMARTSCREEN: yes - appeared after $el s (smartscreen process: $([bool]$ss); window: '$ssTitle')" | Tee-Object -FilePath plog.txt -Append
+              Shot 'portable-motw.png'
+              break
+            }
+            $hp = Get-Process -Name 'MustanadHost' -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            if ($hp) { $winSeconds = $el; $winTitle = $hp.MainWindowTitle; break }
+          }
+          if ($ssSeen) {
+            "MOTW_FIRST_WINDOW_SECONDS=n/a (blocked by SmartScreen, a human must click More info then Run anyway)" | Tee-Object -FilePath plog.txt -Append
+          } elseif ($winSeconds) {
+            "SMARTSCREEN: no" | Tee-Object -FilePath plog.txt -Append
+            "MOTW_FIRST_WINDOW_SECONDS=$winSeconds" | Tee-Object -FilePath plog.txt -Append
+            "window title: '$winTitle'" | Tee-Object -FilePath plog.txt -Append
           } else {
-            "MOTW: no window; exited=$($p.HasExited)" | Tee-Object -FilePath plog.txt -Append
+            "SMARTSCREEN: no" | Tee-Object -FilePath plog.txt -Append
+            "MOTW: no window within 100 s and no SmartScreen" | Tee-Object -FilePath plog.txt -Append
+            Shot 'portable-motw.png'
           }
           Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String -Width 160 | Tee-Object -FilePath plog.txt -Append
-          Start-Sleep -Seconds 5
-          Add-Type -AssemblyName System.Windows.Forms
-          Add-Type -AssemblyName System.Drawing
-          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-          $bmp.Save("$PWD\result\portable-motw.png", [System.Drawing.Imaging.ImageFormat]::Png)
-          if (!$p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+          # clean up whatever the shell launched
+          Stop-Process -Name 'smartscreen' -Force -ErrorAction SilentlyContinue
+          Stop-Job $job -ErrorAction SilentlyContinue
+          Remove-Job $job -Force -ErrorAction SilentlyContinue
           Get-Process -Name 'MustanadHost' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           Get-Process -Name 'msedgewebview2' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep 3
 
       - name: 4. Second launch with the mark removed
         shell: pwsh
@@ -84,30 +108,36 @@ jobs:
           Remove-Item -Path "$exe`:Zone.Identifier" -Force -ErrorAction SilentlyContinue
           "mark of the web removed" | Tee-Object -FilePath plog.txt -Append
           Start-Sleep 3
-          $t0 = Get-Date
-          $p = Start-Process -FilePath $exe -PassThru
-          $win = $null
-          for ($i = 0; $i -lt 180; $i++) {
-            Start-Sleep -Milliseconds 500
-            $p.Refresh()
-            if ($p.MainWindowHandle -ne 0) { $win = $p; break }
-            if ($p.HasExited) { break }
+          function Shot($name) {
+            Add-Type -AssemblyName System.Windows.Forms
+            Add-Type -AssemblyName System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("$PWD\result\$name", [System.Drawing.Imaging.ImageFormat]::Png)
           }
-          if ($win) {
-            "CLEAN_FIRST_WINDOW_SECONDS=$([math]::Round(((Get-Date)-$t0).TotalSeconds,1))" | Tee-Object -FilePath plog.txt -Append
-            "window title: '$($win.MainWindowTitle)'" | Tee-Object -FilePath plog.txt -Append
+          $t0 = Get-Date
+          $job = Start-Job -ArgumentList $exe -ScriptBlock { param($e) Start-Process -FilePath $e }
+          $winSeconds = $null; $winTitle = ''; $exited = $false
+          for ($i = 0; $i -lt 120; $i++) {
+            Start-Sleep -Seconds 1
+            $hp = Get-Process -Name 'MustanadHost' -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            if ($hp) { $winSeconds = [math]::Round(((Get-Date)-$t0).TotalSeconds,1); $winTitle = $hp.MainWindowTitle; break }
+            if (-not (Get-Process -Name 'MustanadHost' -ErrorAction SilentlyContinue)) { $exited = $true; break }
+          }
+          if ($winSeconds) {
+            "CLEAN_FIRST_WINDOW_SECONDS=$winSeconds" | Tee-Object -FilePath plog.txt -Append
+            "window title: '$winTitle'" | Tee-Object -FilePath plog.txt -Append
           } else {
-            $code = if ($p.HasExited) { $p.ExitCode } else { 'n/a' }
-            "CLEAN: no window; exited=$($p.HasExited) code=$code" | Tee-Object -FilePath plog.txt -Append
+            "CLEAN: no window; process gone=$exited" | Tee-Object -FilePath plog.txt -Append
           }
           Start-Sleep -Seconds 8
-          Add-Type -AssemblyName System.Windows.Forms
-          Add-Type -AssemblyName System.Drawing
-          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-          $bmp.Save("$PWD\result\portable-open.png", [System.Drawing.Imaging.ImageFormat]::Png)
-          "webview processes: " + ((Get-Process -Name 'msedgewebview2' -ErrorAction SilentlyContinue | Measure-Object).Count) | Tee-Object -FilePath plog.txt -Append
+          Shot 'portable-open.png'
+          "webview2 processes: $((Get-Process -Name 'msedgewebview2' -ErrorAction SilentlyContinue | Measure-Object).Count)" | Tee-Object -FilePath plog.txt -Append
+          Stop-Job $job -ErrorAction SilentlyContinue
+          Remove-Job $job -Force -ErrorAction SilentlyContinue
+          Get-Process -Name 'MustanadHost' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Get-Process -Name 'msedgewebview2' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
       - name: 5. Publish results
         if: always()
