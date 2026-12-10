@@ -1,0 +1,4 @@
+OS: Microsoft Windows Server 2025 Datacenter / version 10.0.26100 / build 26100
+WebView2 runtime: 158.0.4370.45
+AllowAllTrustedApps: 
+screenshot 1024x768 = 256447 bytes

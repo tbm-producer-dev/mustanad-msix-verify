@@ -1,0 +1,865 @@
+===== Microsoft-Windows-AppXDeploymentServer/Operational
+
+TimeCreated      : 12/10/2026 1:45:13 PM
+Id               : 613
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Performance summary of Deployment Add operation on Package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe: 
+                   Overall time: 2907 ms
+                   Enqueue cost: 94 ms
+                   Dequeue delay: 0 ms
+                   Bundle processing cost: 0 ms
+                   Indexing cost: 125 ms
+                   Resolve dependency cost: 0 ms
+                   Check approval cost: 16 ms
+                   Evaluation cost: 281 ms
+                   Hardlinking evaluation cost: 0 ms
+                   Stage required cost: 1266 ms
+                   Flushing and closing files cost: 0 ms
+                   Gap: 47 ms
+                   Machine register cost: 140 ms
+                   Stage user data cost: 0 ms
+                   Registration cost: 281 ms
+                   Gap: 204 ms
+                   Repository commit transaction cost: 265 ms
+                   Gap: 63 ms
+                   Data flush cost: 47 ms
+                   Post DeStage repository commit transaction cost: 62 ms
+                   Remaining cost: 16 ms
+                   
+
+TimeCreated      : 12/10/2026 1:45:13 PM
+Id               : 472
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Moving package folder \\?\C:\Program Files\WindowsApps\Microsoft.SecHealthUI_1000.26100.33828.0_x64__8wekyb3d8bbwe to \\?\C:\Program 
+                   Files\WindowsApps\Deleted\Microsoft.SecHealthUI_1000.26100.33828.0_x64__8wekyb3d8bbwe50ebac64-8be3-4c51-b07d-b88cf429270d. Result: 0x0.
+
+TimeCreated      : 12/10/2026 1:45:13 PM
+Id               : 400
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Deployment Add operation with target volume C: on Package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe from:  (Microsoft.SecHealthUI_8wekyb3d8bbwe.appx)  finished 
+                   successfully.
+
+TimeCreated      : 12/10/2026 1:45:13 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x10000C00, 
+                   Set=0x0).
+
+TimeCreated      : 12/10/2026 1:45:13 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x20, Set=0x0).
+
+TimeCreated      : 12/10/2026 1:45:13 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x20, Set=0x0).
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 813
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated all user store with package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 5507
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe : C:\Program 
+                   Files\WindowsApps\Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 5507
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe : C:\Program 
+                   Files\WindowsApps\Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-3844424287-2097225502-1594716964-500-MergedResources-*.pri : 
+                   No user-specific merged files found
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 5507
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe : C:\Program 
+                   Files\WindowsApps\Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\Resources.????????.pri : No shared merged files found
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 5507
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe : C:\Program 
+                   Files\WindowsApps\Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe\microsoft.system.package.metadata\S-1-5-21-3844424287-2097225502-1594716964-500-MergedResources-*.pri : 
+                   No user-specific merged files found
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.SecHealthUI_1000.26100.33828.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0xFFFFFFFF, 
+                   Set=0x0).
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x0, Set=0x20).
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 8101
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Finished validation and setting the Trust Label on package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe with flags 0x9.
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 8106
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe has Trust Label already. Flags: 0x9
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 8100
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Starting validation and setting the Trust Label on package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe with flags 0x9.
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 9643
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : 0x0: TerminateApplications successful.
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 9643
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : 0x0: TerminateApplications successful.
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x0, Set=0x20).
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.SecHealthUI_1000.26100.33828.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x0, Set=0x20).
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 9643
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : 0x0: TerminateApplications successful.
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 9643
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : 0x0: TerminateApplications successful.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 855
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Finished resolving action lists. DeploymentRequest action lists: updateList: Microsoft.SecHealthUI_1000.26100.33828.0_x64__8wekyb3d8bbwe is updating to 
+                   Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 629
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : No applicable cross-architecture framework was found for package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe. The package will be installed with 
+                   matching-architecture framework only.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 629
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : No applicable cross-architecture framework was found for package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe. The package will be installed with 
+                   matching-architecture framework only.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 854
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully added the following uri(s) to be processed:  file:///C:/Windows/System32/SecurityHealth/10.0.29680.1000-0//Microsoft.SecHealthUI_8wekyb3d8bbwe.appx.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 607
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Deployment Add operation on package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe has been de-queued and is running for user SID 
+                   S-1-5-21-3844424287-2097225502-1594716964-500.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 10002
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Creating Resiliency File C:\ProgramData\Microsoft\Windows\AppRepository\0bf0c063-0328-4c2b-ba1f-5bbb84343c62_S-1-5-21-3844424287-2097225502-1594716964-500_7.rslc for Add Operation 
+                   on Package Microsoft.SecHealthUI_1000.29680.1000.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 603
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Started deployment Add operation on a package with main parameter Microsoft.SecHealthUI_8wekyb3d8bbwe.appx and Options 
+                   ForceApplicationShutdownOption,ForceTargetApplicationShutdownOption,ForceUpdateFromAnyVersion and 0. See http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app 
+                   deployment issues.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 404
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : AppX Deployment operation failed for package Microsoft.UI.Xaml.2.8_8.2511.26001.0_x64__8wekyb3d8bbwe with error 0x80073D02. The specific error text for this failure is: error 
+                   0x80073D02: Unable to install because the following apps need to be closed Microsoft.WindowsTerminal_1.23.20211.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 401
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Deployment Add operation with target volume C: on Package Microsoft.UI.Xaml.2.8_8.2511.26001.0_x64__8wekyb3d8bbwe from:  (Microsoft.UI.Xaml.appx)  failed with error 0x80073D02. See 
+                   http://go.microsoft.com/fwlink/?LinkId=235160 for help diagnosing app deployment issues.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.WindowsFeedbackHub_1.2512.16303.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x20, 
+                   Set=0x0).
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.SecHealthUI_1000.26100.33828.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x20, Set=0x0).
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.DesktopAppInstaller_1.26.510.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x20, Set=0x0).
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 617
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Successfully updated the status for package Microsoft.UI.Xaml.2.8_8.2511.26001.0_x64__8wekyb3d8bbwe and user S-1-5-21-3844424287-2097225502-1594716964-500 (Clear=0x20, Set=0x0).
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 605
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : Error 0x80073D02: Failure in the ResolvedDeferredRegistrations state handler.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 419
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : error 0x80073D02: Unable to install because the following apps need to be closed Microsoft.WindowsTerminal_1.23.20211.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 9645
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : 0x0: GetActiveAumidsInPackage successful for package Microsoft.WindowsFeedbackHub_1.2512.16303.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 9645
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : 0x0: GetActiveAumidsInPackage successful for package Microsoft.SecHealthUI_1000.26100.33828.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 9645
+LevelDisplayName : Verbose
+ProviderName     : Microsoft-Windows-AppXDeployment-Server
+Message          : 0x0: GetActiveAumidsInPackage successful for package Microsoft.DesktopAppInstaller_1.26.510.0_x64__8wekyb3d8bbwe.
+
+
+===== Microsoft-Windows-AppModel-Runtime/Admin
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.SecHealthUI_8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:45:10 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.VCLibs.140.00_8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:44:35 PM
+Id               : 211
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Added process 10148 to Desktop AppX container 919bf982-f49f-11f1-9a94-002248b4f820 for package Microsoft.WindowsTerminal_1.23.20211.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:44:35 PM
+Id               : 211
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Added process 10116 to Desktop AppX container 919bf982-f49f-11f1-9a94-002248b4f820 for package Microsoft.WindowsTerminal_1.23.20211.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:44:35 PM
+Id               : 210
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Created Desktop AppX container {919BF982-F49F-11F1-9A94-002248B4F820} for package Microsoft.WindowsTerminal_1.23.20211.0_x64__8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:44:02 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:44:02 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.VCLibs.140.00.UWPDesktop_8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:44:01 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.WindowsTerminal_8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:44:01 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.UI.Xaml.2.8_8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:43:56 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy.
+
+TimeCreated      : 12/10/2026 1:43:53 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy.
+
+TimeCreated      : 12/10/2026 1:43:43 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe.
+
+TimeCreated      : 12/10/2026 1:43:40 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer MicrosoftWindows.Client.OOBE_cw5n1h2txyewy.
+
+TimeCreated      : 12/10/2026 1:43:40 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer Microsoft.Win32WebViewHost_cw5n1h2txyewy.
+
+TimeCreated      : 12/10/2026 1:43:40 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer windows.immersivecontrolpanel_cw5n1h2txyewy.
+
+TimeCreated      : 12/10/2026 1:43:40 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer MicrosoftWindows.Client.CBS_cw5n1h2txyewy.
+
+TimeCreated      : 12/10/2026 1:43:33 PM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 12/10/2026 1:42:58 PM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 12/10/2026 1:42:58 PM
+Id               : 41
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully deleted AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 12/10/2026 1:42:58 PM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Defender Subsystem AI Platform Host DefenderAiPlatformHost was not created because it already 
+                   exists.
+
+TimeCreated      : 12/10/2026 1:42:54 PM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 12/10/2026 1:42:54 PM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 11/30/2026 3:15:23 AM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 11/30/2026 3:15:23 AM
+Id               : 41
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully deleted AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 11/30/2026 3:15:23 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Defender Subsystem AI Platform Host DefenderAiPlatformHost was not created because it already 
+                   exists.
+
+TimeCreated      : 11/30/2026 3:15:18 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 11/30/2026 3:15:18 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 11/30/2026 2:45:02 AM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 11/30/2026 2:45:02 AM
+Id               : 41
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully deleted AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 11/30/2026 2:45:02 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Defender Subsystem AI Platform Host DefenderAiPlatformHost was not created because it already 
+                   exists.
+
+TimeCreated      : 11/30/2026 2:44:02 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 11/30/2026 2:44:02 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 11/30/2026 2:16:56 AM
+Id               : 41
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully deleted AppContainer MicrosoftCorporationII.WindowsSubsystemForLinux_8wekyb3d8bbwe.
+
+TimeCreated      : 11/30/2026 2:16:37 AM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 11/30/2026 2:16:37 AM
+Id               : 41
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully deleted AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 11/30/2026 2:16:37 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Defender Subsystem AI Platform Host DefenderAiPlatformHost was not created because it already 
+                   exists.
+
+TimeCreated      : 11/30/2026 2:16:32 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 11/30/2026 2:16:32 AM
+Id               : 40
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : AppContainer onecore\ds\security\gina\profile\profext\appcontainer.cpp Line:1863 Usermode Font Driver Host microsoft.windows.fontdrvhost was not created because it already exists.
+
+TimeCreated      : 11/30/2026 1:27:02 AM
+Id               : 39
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully created AppContainer DefenderAiPlatformHost.
+
+TimeCreated      : 11/30/2026 1:27:02 AM
+Id               : 41
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-AppModel-Runtime
+Message          : Successfully deleted AppContainer DefenderAiPlatformHost.
+
+
+===== Microsoft-Windows-TWinUI/Operational
+
+TimeCreated      : 11/12/2026 6:00:58 PM
+Id               : 105
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Immersive-Shell
+Message          : 
+
+TimeCreated      : 11/12/2026 5:59:22 PM
+Id               : 105
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Immersive-Shell
+Message          : 
+
+
+===== Application
+
+TimeCreated      : 12/10/2026 1:45:35 PM
+Id               : 16384
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Successfully scheduled Software Protection service for re-start at 2026-12-17T13:42:35Z. Reason: RulesEngine.
+
+TimeCreated      : 12/10/2026 1:45:12 PM
+Id               : 2562
+LevelDisplayName : 
+ProviderName     : Microsoft-Windows-AppXDeploymentServer/Operational
+Message          : 
+
+TimeCreated      : 12/10/2026 1:45:05 PM
+Id               : 16389
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Grace timer has expired. Hr = 0xC004D30B
+
+TimeCreated      : 12/10/2026 1:45:05 PM
+Id               : 16394
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Offline downlevel migration succeeded.
+
+TimeCreated      : 12/10/2026 1:45:05 PM
+Id               : 900
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The Software Protection service is starting.
+                   Parameters:<explicit>
+
+TimeCreated      : 12/10/2026 1:45:05 PM
+Id               : 4202
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-MSDTC 2
+Message          : MSDTC started with the following settings: Security Configuration (OFF = 0 and ON = 1): Allow Remote Administrator = 0, Network Clients = 0, Transaction Manager Communication:  
+                   Allow Inbound Transactions = 0, Allow Outbound Transactions = 0, Transaction Internet Protocol (TIP) = 0,  Enable XA Transactions = 0,  Enable SNA LU 6.2 Transactions = 1,  MSDTC 
+                   Communications Security = Mutual Authentication Required, Account = NT AUTHORITY\NetworkService,  Firewall Exclusion Detected = 0 Transaction Bridge Installed = 0 Filtering 
+                   Duplicate Events = 1
+
+TimeCreated      : 12/10/2026 1:45:00 PM
+Id               : 16384
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Successfully scheduled Software Protection service for re-start at 2026-12-17T13:43:00Z. Reason: RulesEngine.
+
+TimeCreated      : 12/10/2026 1:44:30 PM
+Id               : 1003
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The Software Protection service has completed licensing status check.
+                   Application Id=55c92734-d682-4d71-983e-d6ec3f16059f
+                   Licensing Status=
+                   1: c052f164-cdf6-409a-a0cb-853ba0f0f55a, 1, 1 [(0 [0x00000000, 1, 0], [(?)( 1 0x00000000)(?)( 2 0x00000000 0 0 msft:rm/algorithm/volume/1.0 0x00000000 259199)(?)(?)( 10 0x00000000 
+                   msft:rm/algorithm/flags/1.0)(?)])(1 )(2 )(3 )]
+                   
+                   
+
+TimeCreated      : 12/10/2026 1:44:29 PM
+Id               : 16389
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Grace timer has expired. Hr = 0xC004D30B
+
+TimeCreated      : 12/10/2026 1:44:29 PM
+Id               : 16394
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Offline downlevel migration succeeded.
+
+TimeCreated      : 12/10/2026 1:44:28 PM
+Id               : 903
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The Software Protection service has stopped.
+                   
+
+TimeCreated      : 12/10/2026 1:44:28 PM
+Id               : 16384
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Successfully scheduled Software Protection service for re-start at 2026-12-17T13:42:28Z. Reason: RulesEngine.
+
+TimeCreated      : 12/10/2026 1:43:56 PM
+Id               : 24
+LevelDisplayName : Warning
+ProviderName     : Microsoft-Windows-AppModel-State
+Message          : Repair of state locations for operation InitializeDataChangedSignaler against package Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy with error -2147024894 returned Error Code: 0
+
+TimeCreated      : 12/10/2026 1:43:56 PM
+Id               : 23
+LevelDisplayName : Warning
+ProviderName     : Microsoft-Windows-AppModel-State
+Message          : Triggered repair of state locations because operation InitializeDataChangedSignaler against package Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy hit error -2147024894.
+
+TimeCreated      : 12/10/2026 1:43:53 PM
+Id               : 24
+LevelDisplayName : Warning
+ProviderName     : Microsoft-Windows-AppModel-State
+Message          : Repair of state locations for operation InitializeDataChangedSignaler against package Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy with error -2147024894 returned Error 
+                   Code: 0
+
+TimeCreated      : 12/10/2026 1:43:53 PM
+Id               : 23
+LevelDisplayName : Warning
+ProviderName     : Microsoft-Windows-AppModel-State
+Message          : Triggered repair of state locations because operation InitializeDataChangedSignaler against package Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy hit error -2147024894.
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 8197
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : SLUI.exe was launched with the following command-line parameters:
+                   RuleId=379cccfb-d4e0-48fe-b0f2-0136097be147;Action=CleanupState;AppId=55c92734-d682-4d71-983e-d6ec3f16059f;SkuId=c052f164-cdf6-409a-a0cb-853ba0f0f55a;Trigger=TimerEvent
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 8230
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The rules engine successfully re-evaluated the schedule.
+                   Kernel policies:
+                   Security-SPP-Action-StateData (REG_SZ) =AppId=55c92734-d682-4d71-983e-d6ec3f16059f;GraceEndDate=2027/06/08:13:43:10;LastConsumptionReason=0x00000000;LastNotificationId=Cleanup;Licen
+                   seState=SL_LICENSING_STATUS_LICENSED;PartialProductKey=YP6DF;ProductKeyType=Volume:GVLK;SkuId=c052f164-cdf6-409a-a0cb-853ba0f0f55a;ruleId=379cccfb-d4e0-48fe-b0f2-0136097be147;uxDiff
+                   erentiator=ENVIRONMENT;volumeActivationOrder=normal
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 16398
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Error occured during grace period 0x80070490 at No grace timer found.
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 8197
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : SLUI.exe was launched with the following command-line parameters:
+                   RuleId=eeba1977-569e-4571-b639-7623d8bfecc0;Action=AutoActivate;AppId=55c92734-d682-4d71-983e-d6ec3f16059f;SkuId=c052f164-cdf6-409a-a0cb-853ba0f0f55a;NotificationInterval=1440;Trigg
+                   er=TimerEvent
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 16398
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Error occured during grace period 0x80070490 at No grace timer found.
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 20492
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Grace period terminated with code 0xC004D30B. 
+                   
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 1003
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The Software Protection service has completed licensing status check.
+                   Application Id=55c92734-d682-4d71-983e-d6ec3f16059f
+                   Licensing Status=
+                   1: 0b646350-5349-4013-b1be-4100d1a7fa38, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   2: 10d661ba-f2e3-445c-8e92-200e1e05e9e1, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   3: 2033816d-9d16-44bb-8f08-412ff45f38bf, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   4: 653ae55c-1d53-427b-be51-15bc1841fca7, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   5: 66c20db7-ff1e-4f87-a915-4e03715da35f, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   6: 6bad0243-1c35-46b2-b8e6-7a853e37413f, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   7: 82fcf64d-f9dd-4411-9c79-f2eed16d4eb8, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   8: 84e331f6-4279-48c4-ab10-b75139181351, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   9: 9e232465-2ade-4a33-a277-702010a84adb, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   10: a1da5f8f-7553-42c5-b0b4-6f27c4d74240, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   11: a2004bef-6ff1-48f9-8328-41ce1cd5ee79, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   12: c052f164-cdf6-409a-a0cb-853ba0f0f55a, 1, 1 [(0 [0x00000000, 1, 0], [(?)( 1 0x00000000)(?)( 2 0x00000000 0 0 msft:rm/algorithm/volume/1.0 0x00000000 259200)(?)(?)( 10 0x00000000 
+                   msft:rm/algorithm/flags/1.0)(?)])(1 )(2 )(3 )]
+                   13: e5b79126-7250-4d27-ad42-0eeb23db5771, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   14: f15a5790-90b7-4674-8fd4-e187ba426ad2, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   
+                   
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 16388
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The current time is 2026-12-10T13:43:10Z : 2026-12-10T13:43:10Z.
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 16398
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Error occured during grace period 0x80070490 at No grace timer found.
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 20492
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Grace period terminated with code 0xC004D30B. 
+                   
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 1003
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The Software Protection service has completed licensing status check.
+                   Application Id=55c92734-d682-4d71-983e-d6ec3f16059f
+                   Licensing Status=
+                   1: 0b646350-5349-4013-b1be-4100d1a7fa38, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   2: 10d661ba-f2e3-445c-8e92-200e1e05e9e1, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   3: 2033816d-9d16-44bb-8f08-412ff45f38bf, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   4: 653ae55c-1d53-427b-be51-15bc1841fca7, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   5: 66c20db7-ff1e-4f87-a915-4e03715da35f, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   6: 6bad0243-1c35-46b2-b8e6-7a853e37413f, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   7: 82fcf64d-f9dd-4411-9c79-f2eed16d4eb8, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   8: 84e331f6-4279-48c4-ab10-b75139181351, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   9: 9e232465-2ade-4a33-a277-702010a84adb, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   10: a1da5f8f-7553-42c5-b0b4-6f27c4d74240, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   11: a2004bef-6ff1-48f9-8328-41ce1cd5ee79, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   12: c052f164-cdf6-409a-a0cb-853ba0f0f55a, 1, 1 [(0 [0x00000000, 1, 0], [(?)( 1 0x00000000)(?)( 2 0x00000000 0 0 msft:rm/algorithm/volume/1.0 0x00000000 259200)(?)(?)( 10 0x00000000 
+                   msft:rm/algorithm/flags/1.0)(?)])(1 )(2 )(3 )]
+                   13: e5b79126-7250-4d27-ad42-0eeb23db5771, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   14: f15a5790-90b7-4674-8fd4-e187ba426ad2, 1, 0 [(0 [0xC004F014, 0, 0], [(?)(?)(?)(?)(?)(?)(?)(?)])(1 )(2 )(3 )]
+                   
+                   
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 1033
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : These policies are being excluded since they are only defined with override-only attribute.
+                   Policy Names=(Security-SPP-Reserved-EnableNotificationMode) 
+                   App Id=55c92734-d682-4d71-983e-d6ec3f16059f
+                   Sku Id=c052f164-cdf6-409a-a0cb-853ba0f0f55a
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 1034
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Duplicate definition of policy found. Policy name=Security-SPP-IgnoreDeferredActivation  Priority=500
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 1034
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Duplicate definition of policy found. Policy name=AAD-AddDeviceJoinUserToAdminGroup-Policy  Priority=100
+
+TimeCreated      : 12/10/2026 1:43:10 PM
+Id               : 12289
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The client has processed an activation response from the key management service machine.
+                   Info:
+                   0x00000000, 0x00000000, 1, 0, 50, 120, 10080, 2026/12/10 13:43
+
+TimeCreated      : 12/10/2026 1:43:09 PM
+Id               : 12288
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The client has sent an activation request to the key management service machine.
+                   Info:
+                   0x00000000, 0x00000000, azkms.core.windows.net:1688, ff6ec788-fcdb-4d3d-9c94-f2385b4c2f80, 2026/12/10 13:43, 0, 5, 0, c052f164-cdf6-409a-a0cb-853ba0f0f55a, 5
+
+TimeCreated      : 12/10/2026 1:43:09 PM
+Id               : 8230
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The rules engine successfully re-evaluated the schedule.
+                   Kernel policies:
+                   Security-SPP-Action-StateData (REG_SZ) =AppId=55c92734-d682-4d71-983e-d6ec3f16059f;LastConsumptionReason=0xc004f00f;LastNotificationId=VolumeUnlicensed;LicenseState=SL_LICENSING_STA
+                   TUS_NOTIFICATION;PartialProductKey=YP6DF;ProductKeyType=Volume:GVLK;SkuId=c052f164-cdf6-409a-a0cb-853ba0f0f55a;ruleId=eeba1977-569e-4571-b639-7623d8bfecc0;uxDifferentiator=ENVIRONME
+                   NT;volumeActivationOrder=normal
+
+TimeCreated      : 12/10/2026 1:43:09 PM
+Id               : 16398
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Error occured during grace period 0x80070490 at No grace timer found.
+
+TimeCreated      : 12/10/2026 1:43:09 PM
+Id               : 16388
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The current time is 2026-12-10T13:43:09Z : 2026-12-10T13:43:09Z.
+
+TimeCreated      : 12/10/2026 1:43:09 PM
+Id               : 8230
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The rules engine successfully re-evaluated the schedule.
+                   Kernel policies:
+                   Security-SPP-Action-StateData (REG_SZ) =AppId=55c92734-d682-4d71-983e-d6ec3f16059f;LastConsumptionReason=0xc004f00f;LastNotificationId=VolumeUnlicensed;LicenseState=SL_LICENSING_STA
+                   TUS_NOTIFICATION;PartialProductKey=YP6DF;ProductKeyType=Volume:GVLK;SkuId=c052f164-cdf6-409a-a0cb-853ba0f0f55a;ruleId=eeba1977-569e-4571-b639-7623d8bfecc0;uxDifferentiator=ENVIRONME
+                   NT;volumeActivationOrder=normal
+
+TimeCreated      : 12/10/2026 1:43:08 PM
+Id               : 16398
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Error occured during grace period 0x80070490 at No grace timer found.
+
+TimeCreated      : 12/10/2026 1:43:08 PM
+Id               : 16388
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The current time is 2026-12-10T13:43:08Z : 2026-12-10T13:43:08Z.
+
+TimeCreated      : 12/10/2026 1:43:08 PM
+Id               : 902
+LevelDisplayName : Information
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : The Software Protection service has started.
+                   10.0.26100.33828
+
+TimeCreated      : 12/10/2026 1:43:08 PM
+Id               : 16398
+LevelDisplayName : Error
+ProviderName     : Microsoft-Windows-Security-SPP
+Message          : Error occured during grace period 0x80070490 at No grace timer found.
+
+
