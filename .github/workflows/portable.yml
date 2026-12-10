@@ -77,7 +77,9 @@ jobs:
               $ssSeen = $true; $ssSeconds = $el
               $ssTitle = if ($ssWin) { $ssWin.MainWindowTitle } else { '' }
               "SMARTSCREEN: yes - appeared after $el s (smartscreen process: $([bool]$ss); window: '$ssTitle')" | Tee-Object -FilePath plog.txt -Append
+              Start-Sleep -Seconds 4
               Shot 'portable-motw.png'
+              "windows on screen: " + ((Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object { "$($_.ProcessName)=$($_.MainWindowTitle)" }) -join ' | ') | Tee-Object -FilePath plog.txt -Append
               break
             }
             $hp = Get-Process -Name 'MustanadHost' -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
@@ -107,8 +109,8 @@ jobs:
         shell: pwsh
         run: |
           $exe = $env:EXE
-          Remove-Item -Path "$exe`:Zone.Identifier" -Force -ErrorAction SilentlyContinue
-          "mark of the web removed" | Tee-Object -FilePath plog.txt -Append
+          Unblock-File -Path $exe -ErrorAction SilentlyContinue
+          "mark of the web removed: MOTW still present=$([bool](Get-Item -Path $exe -Stream Zone.Identifier -ErrorAction SilentlyContinue))" | Tee-Object -FilePath plog.txt -Append
           Start-Sleep 3
           function Shot($name) {
             Add-Type -AssemblyName System.Windows.Forms
@@ -151,4 +153,9 @@ jobs:
           git add -A result
           git commit -m "portable: run ${{ github.run_number }} [skip ci]"
           if ($LASTEXITCODE -ne 0) { "nothing to commit" }
-          git push
+          for ($i = 1; $i -le 4; $i++) {
+            git pull --rebase --autostash origin main 2>&1 | Out-String | Write-Output
+            git push 2>&1 | Out-String | Write-Output
+            if ($LASTEXITCODE -eq 0) { "pushed on attempt $i"; break }
+            Start-Sleep -Seconds 5
+          }
