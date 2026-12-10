@@ -1,4 +1,40 @@
 OS: Microsoft Windows Server 2025 Datacenter / version 10.0.26100 / build 26100
 WebView2 runtime: 158.0.4370.45
 AllowAllTrustedApps: 
-screenshot 1024x768 = 256447 bytes
+downloaded 98455975 bytes sha256 e51f37244b20050c60a508b78fb0e45638f6267e3d58bc343f33620ecff3a1ce
+Identity: Mohamedfathy.368718F1072B6 1.4.51.0 x64 Publisher=CN=0E17E408-2310-4A8A-AB57-78F0DF581E23
+cert thumbprint: 44CC36E7D31CDAB811282D1DD381DE725A2D5F98
+signtool: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\signtool.exe
+signed ok
+
+   PSParentPath: Microsoft.PowerShell.Security\Certificate::CurrentUser\TrustedPeople
+
+Thumbprint                                Subject              EnhancedKeyUsageList
+----------                                -------              --------------------
+44CC36E7D31CDAB811282D1DD381DE725A2D5F98  CN=0E17E408-2310-4A… Code Signing
+
+
+cert imported in 0.4 s
+INSTALL FAILED: System.Exception: Deployment failed with HRESULT: 0x800B0109, A certificate chain processed, but terminated in a root certificate which is not trusted by the trust provider.
+
+error 0x800B0109: The root certificate of the signature in the app package or bundle must be trusted.
+
+NOTE: For additional information, look for [ActivityId] 7d098f82-8db9-0000-9ef6-7e39ad88dd01 in the Event Log or use the command line Get-AppPackageLog -ActivityID 7d098f82-8db9-0000-9ef6-7e39ad88dd01
+
+HRESULT: 80131500
+INNER: error 0x800B0109: The root certificate of the signature in the app package or bundle must be trusted.
+screenshot 1024x768 = 257849 bytes
+user: runneradmin
+isAdmin: False
+
+--- err
+Import-Certificate : Cannot find drive. A drive with the name 'Cert' does not exist.
+At C:\msix\nonadmin.ps1:6 char:1
++ Import-Certificate -FilePath .\MustanadPro.cer -CertStoreLocation Cer ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Cert:String) [Import-Certificate], DriveNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.CertificateServices.Commands.ImportCertific 
+   ateCommand
+ 
+
