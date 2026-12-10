@@ -26,6 +26,8 @@ jobs:
           "elevated: " + ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) | Tee-Object -FilePath log.txt -Append
           $wv = Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue
           "WebView2 runtime: $($wv.pv)" | Tee-Object -FilePath log.txt -Append
+          $k = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock' -ErrorAction SilentlyContinue
+          "AllowAllTrustedApps: $($k.AllowAllTrustedApps)" | Tee-Object -FilePath log.txt -Append
 
       - name: 2. Download, read identity, create cert, sign
         shell: pwsh
@@ -57,31 +59,29 @@ jobs:
           "cert thumbprint: $($cert.Thumbprint)" | Tee-Object -FilePath log.txt -Append
           "PKGNAME=$($id.Name)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: 3. Which store makes Windows accept the package
+      - name: 3. Install as the current user
         shell: pwsh
         run: |
           $cer = "$PWD\work\MustanadPro.cer"
           $msix = "$PWD\work\signed.msix"
-          $ok = 'false'
           Import-Certificate -FilePath $cer -CertStoreLocation 'Cert:\CurrentUser\Root' | Out-Null
           Import-Certificate -FilePath $cer -CertStoreLocation 'Cert:\CurrentUser\TrustedPeople' | Out-Null
-          $t = Get-Date
-          try { Add-AppxPackage -Path $msix -ErrorAction Stop; $ok = 'true'; "A CurrentUser Root+TrustedPeople: OK in $([math]::Round(((Get-Date)-$t).TotalSeconds,1)) s" | Tee-Object -FilePath log.txt -Append }
-          catch { "A CurrentUser Root+TrustedPeople: FAIL $('{0:X8}' -f $_.Exception.HResult) $($_.Exception.Message)" | Tee-Object -FilePath log.txt -Append }
-          if ($ok -eq 'false') {
-            $t = Get-Date
-            try { Add-AppxPackage -Path $msix -ErrorAction Stop; $ok = 'true'; "B second attempt same stores: OK in $([math]::Round(((Get-Date)-$t).TotalSeconds,1)) s" | Tee-Object -FilePath log.txt -Append }
-            catch { "B second attempt same stores: FAIL $('{0:X8}' -f $_.Exception.HResult) $($_.Exception.Message)" | Tee-Object -FilePath log.txt -Append }
+          "cert imported: CurrentUser Root + TrustedPeople" | Tee-Object -FilePath log.txt -Append
+          $ok = 'false'
+          $job = Start-Job -ScriptBlock { param($m) try { Add-AppxPackage -Path $m -ErrorAction Stop; 'INSTALLED' } catch { 'ERROR ' + ('{0:X8}' -f $_.Exception.HResult) + ' ' + $_.Exception.Message } } -ArgumentList $msix
+          $done = Wait-Job $job -Timeout 180
+          if ($done) {
+            $r = Receive-Job $job
+            $r | Out-String | Tee-Object -FilePath log.txt -Append
+            if ($r -match 'INSTALLED') { $ok = 'true' }
+          } else {
+            Stop-Job $job
+            "TIMEOUT: Add-AppxPackage did not return within 180 s" | Tee-Object -FilePath log.txt -Append
           }
-          if ($ok -eq 'false') {
-            certutil -addstore TrustedPeople $cer 2>&1 | Out-String | Tee-Object -FilePath log.txt -Append
-            $t = Get-Date
-            try { Add-AppxPackage -Path $msix -ErrorAction Stop; $ok = 'true'; "C LocalMachine TrustedPeople: OK in $([math]::Round(((Get-Date)-$t).TotalSeconds,1)) s" | Tee-Object -FilePath log.txt -Append }
-            catch { "C LocalMachine TrustedPeople: FAIL $('{0:X8}' -f $_.Exception.HResult) $($_.Exception.Message)" | Tee-Object -FilePath log.txt -Append }
-          }
+          Remove-Job $job -Force
           "INSTALL_OK=$ok" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: 4. Launch, measure the first window, screenshot
+      - name: 4. Launch the installed app and measure the first window
         if: env.INSTALL_OK == 'true'
         shell: pwsh
         run: |
@@ -111,7 +111,39 @@ jobs:
           $bmp.Save("$PWD\result\app-open.png", [System.Drawing.Imaging.ImageFormat]::Png)
           "screenshot saved" | Tee-Object -FilePath log.txt -Append
 
-      - name: 5. Event log
+      - name: 5. If the package would not install, run the same exe unpacked
+        if: env.INSTALL_OK != 'true'
+        shell: pwsh
+        run: |
+          Expand-Archive -Path 'work\signed.msix' -DestinationPath 'work\unpacked' -Force
+          $exe = 'work\unpacked\MustanadHost.exe'
+          "exe: $((Get-Item $exe).Length) bytes" | Tee-Object -FilePath log.txt -Append
+          $t0 = Get-Date
+          $p = Start-Process -FilePath $exe -PassThru
+          $win = $null
+          for ($i = 0; $i -lt 120; $i++) {
+            Start-Sleep -Milliseconds 500
+            $p.Refresh()
+            if ($p.MainWindowHandle -ne 0) { $win = $p; break }
+            if ($p.HasExited) { break }
+          }
+          if ($win) {
+            "UNPACKED_FIRST_WINDOW_SECONDS=$([math]::Round(((Get-Date)-$t0).TotalSeconds,1))" | Tee-Object -FilePath log.txt -Append
+            "unpacked window: title='$($win.MainWindowTitle)'" | Tee-Object -FilePath log.txt -Append
+          } else {
+            $code = if ($p.HasExited) { $p.ExitCode } else { 'n/a' }
+            "UNPACKED: no window; exited=$($p.HasExited) code=$code" | Tee-Object -FilePath log.txt -Append
+          }
+          Start-Sleep -Seconds 6
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD\result\unpacked-open.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          if (!$p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+
+      - name: 6. Event log
         if: always()
         shell: pwsh
         run: |
@@ -122,7 +154,7 @@ jobs:
             catch { "no events: $($_.Exception.Message)" | Out-File -FilePath result\eventlog.txt -Append -Encoding utf8 }
           }
 
-      - name: 6. Publish results
+      - name: 7. Publish results
         if: always()
         shell: pwsh
         env:
