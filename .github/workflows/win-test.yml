@@ -29,12 +29,13 @@ jobs:
 
       - name: 2. Download the package and verify sha256
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path work,result | Out-Null
           $name = 'MustanadPro-0.4.53-1.4.51.0.msix'
-          $u = "https://github.com/${{ github.repository }}/releases/download/v1/$name"
-          Invoke-WebRequest -Uri $u -OutFile "work\$name" -UseBasicParsing
+          gh release download v1 --pattern '*.msix' --dir work --clobber
           $h = (Get-FileHash "work\$name" -Algorithm SHA256).Hash.ToLower()
           "downloaded $((Get-Item "work\$name").Length) bytes sha256 $h" | Tee-Object -FilePath log.txt -Append
           if ($h -ne 'e51f37244b20050c60a508b78fb0e45638f6267e3d58bc343f33620ecff3a1ce') { throw "sha256 mismatch: $h" }
