@@ -1,0 +1,209 @@
+name: msix-real-windows
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'result/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. OS and WebView2 info
+        shell: pwsh
+        run: |
+          $os = Get-CimInstance Win32_OperatingSystem
+          "OS: $($os.Caption) / version $($os.Version) / build $($os.BuildNumber)" | Tee-Object -FilePath log.txt
+          $wv = Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue
+          "WebView2 runtime: $($wv.pv)" | Tee-Object -FilePath log.txt -Append
+          $k = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock' -ErrorAction SilentlyContinue
+          "AllowAllTrustedApps: $($k.AllowAllTrustedApps)" | Tee-Object -FilePath log.txt -Append
+
+      - name: 2. Download the package and verify sha256
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path work,result | Out-Null
+          $name = 'MustanadPro-0.4.53-1.4.51.0.msix'
+          $u = "https://github.com/${{ github.repository }}/releases/download/v1/$name"
+          Invoke-WebRequest -Uri $u -OutFile "work\$name" -UseBasicParsing
+          $h = (Get-FileHash "work\$name" -Algorithm SHA256).Hash.ToLower()
+          "downloaded $((Get-Item "work\$name").Length) bytes sha256 $h" | Tee-Object -FilePath log.txt -Append
+          if ($h -ne 'e51f37244b20050c60a508b78fb0e45638f6267e3d58bc343f33620ecff3a1ce') { throw "sha256 mismatch: $h" }
+
+      - name: 3. Read the identity from the manifest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::OpenRead("$PWD\work\MustanadPro-0.4.53-1.4.51.0.msix")
+          $e = $zip.GetEntry('AppxManifest.xml')
+          $sr = New-Object System.IO.StreamReader($e.Open())
+          $x = [xml]$sr.ReadToEnd()
+          $sr.Close()
+          $zip.Dispose()
+          $id = $x.Package.Identity
+          "Identity: $($id.Name) $($id.Version) $($id.ProcessorArchitecture) Publisher=$($id.Publisher)" | Tee-Object -FilePath log.txt -Append
+          "PUBLISHER=$($id.Publisher)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "PKGNAME=$($id.Name)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: 4. Create the self-signed certificate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $env:PUBLISHER -KeyUsage DigitalSignature -FriendlyName 'Mustanad sideload test' -CertStoreLocation 'Cert:\CurrentUser\My' -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3','2.5.29.19={text}')
+          $pw = ConvertTo-SecureString -String 'MsixTest!2026' -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath 'work\sign.pfx' -Password $pw | Out-Null
+          Export-Certificate -Cert $cert -FilePath 'work\MustanadPro.cer' | Out-Null
+          "cert thumbprint: $($cert.Thumbprint)" | Tee-Object -FilePath log.txt -Append
+
+      - name: 5. Sign the package with signtool
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $st = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe' | Sort-Object FullName -Descending | Select-Object -First 1).FullName
+          "signtool: $st" | Tee-Object -FilePath log.txt -Append
+          & $st sign /fd SHA256 /a /f 'work\sign.pfx' /p 'MsixTest!2026' 'work\MustanadPro-0.4.53-1.4.51.0.msix'
+          if ($LASTEXITCODE -ne 0) { throw "signtool sign failed: $LASTEXITCODE" }
+          Copy-Item 'work\MustanadPro-0.4.53-1.4.51.0.msix' 'work\MustanadPro-0.4.53-1.4.51.0-signed.msix'
+          "signed ok" | Tee-Object -FilePath log.txt -Append
+
+      - name: 6. Owner steps - import cert to CurrentUser then Add-AppxPackage
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Push-Location work
+          $ok = 'false'
+          try {
+            $t0 = Get-Date
+            Import-Certificate -FilePath .\MustanadPro.cer -CertStoreLocation Cert:\CurrentUser\TrustedPeople | Out-String | Tee-Object -FilePath ..\log.txt -Append
+            "cert imported in $([math]::Round(((Get-Date)-$t0).TotalSeconds,1)) s" | Tee-Object -FilePath ..\log.txt -Append
+            $t1 = Get-Date
+            Add-AppxPackage -Path .\MustanadPro-0.4.53-1.4.51.0-signed.msix -ErrorAction Stop
+            $secs = [math]::Round(((Get-Date)-$t1).TotalSeconds,1)
+            "INSTALL_SECONDS=$secs" | Tee-Object -FilePath ..\log.txt -Append
+            $ok = 'true'
+          } catch {
+            "INSTALL FAILED: $($_.Exception.GetType().FullName): $($_.Exception.Message)" | Tee-Object -FilePath ..\log.txt -Append
+            "HRESULT: $('{0:X8}' -f $_.Exception.HResult)" | Tee-Object -FilePath ..\log.txt -Append
+            if ($_.Exception.InnerException) { "INNER: $($_.Exception.InnerException.Message)" | Tee-Object -FilePath ..\log.txt -Append }
+          }
+          Pop-Location
+          "INSTALL_OK=$ok" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: 7. Launch the app and measure the first window
+        if: env.INSTALL_OK == 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pk = Get-AppxPackage -Name $env:PKGNAME
+          "PFN=$($pk.PackageFamilyName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "Package: $($pk.Name) $($pk.Version) status=$($pk.Status) install=$($pk.InstallLocation)" | Tee-Object -FilePath log.txt -Append
+          "PFN: $($pk.PackageFamilyName)" | Tee-Object -FilePath log.txt -Append
+          $t0 = Get-Date
+          Start-Process explorer.exe -ArgumentList "shell:AppsFolder\$($pk.PackageFamilyName)!App"
+          $win = $null
+          for ($i = 0; $i -lt 240; $i++) {
+            Start-Sleep -Milliseconds 500
+            $p = Get-Process -Name 'MustanadHost' -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+            if ($p) { $win = $p; break }
+          }
+          if ($win) {
+            "FIRST_WINDOW_SECONDS=$([math]::Round(((Get-Date)-$t0).TotalSeconds,1))" | Tee-Object -FilePath log.txt -Append
+            "window: id=$($win.Id) title='$($win.MainWindowTitle)' start=$($win.StartTime.ToString('HH:mm:ss'))" | Tee-Object -FilePath log.txt -Append
+          } else {
+            "NO_WINDOW_AFTER_120S" | Tee-Object -FilePath log.txt -Append
+            Get-Process -Name 'MustanadHost' -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,Responding | Format-List | Out-String | Tee-Object -FilePath log.txt -Append
+          }
+
+      - name: 8. Screenshot the desktop
+        if: always()
+        shell: pwsh
+        run: |
+          Start-Sleep -Seconds 8
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD\result\screenshot.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          "screenshot $($b.Width)x$($b.Height) = $((Get-Item result\screenshot.png).Length) bytes" | Tee-Object -FilePath log.txt -Append
+
+      - name: 9. Event logs
+        if: always()
+        shell: pwsh
+        run: |
+          $logs = @('Microsoft-Windows-AppXDeploymentServer/Operational','Microsoft-Windows-AppModel-Runtime/Admin','Microsoft-Windows-TWinUI/Operational','Application')
+          foreach ($l in $logs) {
+            "===== $l" | Out-File -FilePath result\eventlog.txt -Append -Encoding utf8
+            try {
+              Get-WinEvent -LogName $l -MaxEvents 40 -ErrorAction Stop | Format-List TimeCreated,Id,LevelDisplayName,ProviderName,Message | Out-String -Width 200 | Out-File -FilePath result\eventlog.txt -Append -Encoding utf8
+            } catch {
+              "no events: $($_.Exception.Message)" | Out-File -FilePath result\eventlog.txt -Append -Encoding utf8
+            }
+          }
+
+      - name: 10. Same steps as a standard user without admin
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $u = 'msixuser'
+          $p = 'MsixTest!2026'
+          net user $u $p /add
+          New-Item -ItemType Directory -Force -Path C:\msix | Out-Null
+          Copy-Item work\* C:\msix -Recurse -Force
+          icacls C:\msix /grant "${u}:(OI)(CI)M" | Out-Null
+          $script = @'
+          $ErrorActionPreference = "Stop"
+          "user: $env:USERNAME"
+          "isAdmin: " + ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+          Set-Location C:\msix
+          $t0 = Get-Date
+          Import-Certificate -FilePath .\MustanadPro.cer -CertStoreLocation Cert:\CurrentUser\TrustedPeople | Out-Null
+          "cert ok " + [math]::Round(((Get-Date)-$t0).TotalSeconds,1)
+          $t1 = Get-Date
+          Add-AppxPackage -Path .\MustanadPro-0.4.53-1.4.51.0-signed.msix
+          "install seconds: " + [math]::Round(((Get-Date)-$t1).TotalSeconds,1)
+          $pk = Get-AppxPackage -Name $env:PKGNAME
+          "installed: " + $pk.Name + " " + $pk.Version
+          Start-Process explorer.exe -ArgumentList ("shell:AppsFolder\" + $pk.PackageFamilyName + "!App")
+          Start-Sleep -Seconds 25
+          "process running: " + [bool](Get-Process -Name MustanadHost -ErrorAction SilentlyContinue)
+          '@
+          Set-Content -Path C:\msix\nonadmin.ps1 -Value $script -Encoding utf8
+          $cred = New-Object System.Management.Automation.PSCredential($u, (ConvertTo-SecureString $p -AsPlainText -Force))
+          try {
+            Start-Process powershell -Credential $cred -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\msix\nonadmin.ps1' -Wait -RedirectStandardOutput C:\msix\out.txt -RedirectStandardError C:\msix\err.txt
+            Get-Content C:\msix\out.txt | Out-String | Tee-Object -FilePath log.txt -Append
+            "--- err" | Tee-Object -FilePath log.txt -Append
+            Get-Content C:\msix\err.txt | Out-String | Tee-Object -FilePath log.txt -Append
+          } catch {
+            "nonadmin run failed: $($_.Exception.Message)" | Tee-Object -FilePath log.txt -Append
+          }
+
+      - name: 11. Publish results
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          Copy-Item work\MustanadPro.cer result\MustanadPro.cer -ErrorAction SilentlyContinue
+          Copy-Item log.txt result\log.txt -ErrorAction SilentlyContinue
+          git config user.name 'msix-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A result
+          git commit -m "result: run ${{ github.run_number }} [skip ci]"
+          if ($LASTEXITCODE -ne 0) { "nothing to commit" }
+          git push
+          $tag = "signed-${{ github.run_number }}"
+          gh release create $tag --title "Signed package run ${{ github.run_number }}" --notes "Signed MSIX + cert"
+          gh release upload $tag 'work\MustanadPro-0.4.53-1.4.51.0-signed.msix' 'work\MustanadPro.cer' --clobber
