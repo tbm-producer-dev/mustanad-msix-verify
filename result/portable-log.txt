@@ -1,8 +1,4 @@
 OS: Microsoft Windows Server 2025 Datacenter / 10.0.26100 build 26100
-user: runneradmin
-WebView2 runtime on the machine: '158.0.4370.45'
-zip: Mustanad-9d1cd1b-portable.zip 92002708 bytes
-unzip seconds: 1.9
-exe: D:\a\mustanad-msix-verify\mustanad-msix-verify\work\portable\Mustanad-9d1cd1b\app\MustanadHost.exe 151552 bytes
-files: 679
-mark of the web set on the exe
+user: runneradmin admin=True
+WebView2 runtime on the machine (machine-wide): '158.0.4370.45'
+WebView2 runtime (per-user key): ''
