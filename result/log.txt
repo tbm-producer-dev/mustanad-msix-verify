@@ -2,6 +2,4 @@ OS: Microsoft Windows Server 2025 Datacenter / 10.0.26100 build 26100
 user: runneradmin
 elevated: True
 WebView2 runtime: 158.0.4370.45
-sha256 e51f37244b20050c60a508b78fb0e45638f6267e3d58bc343f33620ecff3a1ce  size 98455975
-Identity: Mohamedfathy.368718F1072B6 1.4.51.0 x64 Publisher=CN=0E17E408-2310-4A8A-AB57-78F0DF581E23
-cert thumbprint: E9C16552E1E4AB37607CC7898927835DA48B1F11
+AllowAllTrustedApps: 
