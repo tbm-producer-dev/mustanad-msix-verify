@@ -2,3 +2,25 @@ OS: Microsoft Windows Server 2025 Datacenter / 10.0.26100 build 26100
 user: runneradmin admin=True
 WebView2 runtime on the machine (machine-wide): '158.0.4370.45'
 WebView2 runtime (per-user key): ''
+zip: Mustanad-9d1cd1b-portable.zip 92002708 bytes sha256=8f137c24f358587d1125a608b1e25d193e2f572870b048d8e3bfc20834efd809
+unzip seconds: 1.7
+exe: D:\a\mustanad-msix-verify\mustanad-msix-verify\work\portable\Mustanad-9d1cd1b\app\MustanadHost.exe 151552 bytes
+files: 679
+bundled WebView2Runtime folder: none
+MOTW on exe right after unzip: no
+mark of the web set on the exe (simulates a browser download)
+SMARTSCREEN: yes - appeared after 1.2 s (smartscreen process: True; window: '')
+screenshot saved: portable-motw.png
+windows on screen: pwsh=Open File - Security Warning | WindowsTerminal=C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+MOTW_FIRST_WINDOW_SECONDS=n/a (blocked by SmartScreen, a human must click More info then Run anyway)
+
+ProcessName     MainWindowTitle
+-----------     ---------------
+pwsh            Open File - Security Warning
+WindowsTerminal C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+
+
+mark of the web removed: MOTW still present=False
+CLEAN_FIRST_WINDOW_SECONDS=1.2
+window title: 'مُسْتَنَد برو'
+webview2 processes: 6
